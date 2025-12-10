@@ -1,0 +1,72 @@
+# SQL Analytics Project: Pharmacy Operations
+
+## Project Overview
+This project demonstrates my ability to use SQL for data cleaning, transformation, and analysis on a pharmacy operations dataset.  
+The goal is to extract actionable insights, calculate KPIs, and identify operational bottlenecks.
+
+Skills demonstrated:
+- Data cleaning and validation
+- Aggregation and filtering
+- Window functions and advanced queries
+- Analytical reasoning for operations and workflow improvement
+
+## Dataset
+- Pharmacy operations dataset: `pharmacy_ops_data.csv`  
+- Columns include order IDs, order/dispatch dates, fulfillment times, product categories, stock levels, and staff assignments.
+
+## Tools
+- SQL (SQLite / MySQL / PostgreSQL)
+- Optional: Python or Excel for initial dataset preparation
+
+## Example Queries
+1. **Total Orders Per Staff Member**
+```sql
+SELECT StaffHandled, COUNT(OrderID) AS TotalOrders
+FROM orders
+GROUP BY StaffHandled;
+SELECT ProductCategory, AVG(TotalFulfillment_Hours) AS AvgFulfillmentTime
+FROM orders
+GROUP BY ProductCategory;
+SELECT *
+FROM orders
+WHERE OrderStatus = 'Delayed';
+SELECT OrderID, ProductCategory, StockBefore, StockAfter, StockMismatch
+FROM orders
+WHERE StockMismatch = 1;
+SELECT strftime('%Y-%m', OrderDate) AS Month, COUNT(*) AS OrdersCount
+FROM orders
+GROUP BY Month
+ORDER BY Month;
+
+---
+
+# 📂 Queries File (`queries.sql`)
+
+Create a file called `queries.sql` and paste all the queries listed in the README:
+
+```sql
+-- Total Orders Per Staff Member
+SELECT StaffHandled, COUNT(OrderID) AS TotalOrders
+FROM orders
+GROUP BY StaffHandled;
+
+-- Average Fulfillment Time Per Product Category
+SELECT ProductCategory, AVG(TotalFulfillment_Hours) AS AvgFulfillmentTime
+FROM orders
+GROUP BY ProductCategory;
+
+-- Delayed Orders
+SELECT *
+FROM orders
+WHERE OrderStatus = 'Delayed';
+
+-- Stock Mismatch Check
+SELECT OrderID, ProductCategory, StockBefore, StockAfter, StockMismatch
+FROM orders
+WHERE StockMismatch = 1;
+
+-- Monthly Orders Trend
+SELECT strftime('%Y-%m', OrderDate) AS Month, COUNT(*) AS OrdersCount
+FROM orders
+GROUP BY Month
+ORDER BY Month;
